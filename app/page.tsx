@@ -696,7 +696,7 @@ export default function Page() {
                     {activeCard?.tagline}
                   </p>
                   <motion.p
-                    className="text-[11px] font-mono tracking-[0.18em] uppercase mt-2"
+                    className="text-[11px] font-mono font-bold tracking-[0.18em] uppercase mt-2"
                     style={{ color: "#b05040" }}
                     animate={{ opacity: [0.6, 1, 0.6] }}
                     transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
