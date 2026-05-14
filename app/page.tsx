@@ -526,6 +526,7 @@ function SideCard({ image, flag, name, subtitle, isActive, onClick }: {
       className="relative overflow-hidden rounded-xl cursor-pointer flex-shrink-0"
       style={{ height: 70, border: `2px solid ${isActive ? C.espresso : "transparent"}`, boxShadow: isActive ? `0 0 0 1px ${C.espresso}` : "none" }}
       whileHover={{ x: 4 }}
+      whileTap={{ scale: 0.98 }}
       transition={{ duration: 0.15 }}
       onClick={onClick}
     >
@@ -637,18 +638,18 @@ export default function Page() {
 
       <div className="flex-1 flex flex-col justify-between max-w-5xl mx-auto px-4 w-full">
         {/* Header */}
-        <header className="text-center pt-12 pb-8">
-          <h1 className="text-5xl font-light mb-2" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: C.espresso }}>
+        <header className="text-center pt-6 md:pt-12 pb-4 md:pb-8">
+          <h1 className="text-3xl md:text-5xl font-light mb-2" style={{ fontFamily: "'Playfair Display', Georgia, serif", color: C.espresso }}>
             The Postcard
           </h1>
           <p className="text-xs tracking-[0.28em] uppercase" style={{ color: C.muted }}>Generative Travel Itineraries</p>
         </header>
 
         {/* Main row */}
-        <div className="flex gap-6 justify-center items-start">
+        <div className="flex flex-col md:flex-row gap-4 md:gap-6 md:justify-center md:items-start">
 
           {/* ── 3D Postcard ── */}
-          <div style={{ perspective: "1200px", position: "relative", width: 380, height: 520, flexShrink: 0 }}>
+          <div className="postcard-wrapper" style={{ perspective: "1200px", position: "relative", width: 380, height: 520, flexShrink: 0 }}>
             <AnimatePresence>
               {shimmer && (
                 <motion.div key="shimmer" className="absolute inset-0 rounded-2xl pointer-events-none z-10"
@@ -694,6 +695,14 @@ export default function Page() {
                   <p className="text-xs mt-1.5 tracking-wider" style={{ color: C.muted }}>
                     {activeCard?.tagline}
                   </p>
+                  <motion.p
+                    className="text-[9px] font-mono tracking-[0.22em] uppercase mt-3"
+                    style={{ color: "#b05040" }}
+                    animate={{ opacity: [0.7, 1, 0.7] }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                  >
+                    See 3-day plan →
+                  </motion.p>
                 </div>
               </div>
 
@@ -803,7 +812,7 @@ export default function Page() {
           </div>
 
           {/* ── Side panel ── */}
-          <div className="flex flex-col gap-3" style={{ width: 220 }}>
+          <div className="flex flex-col gap-3 sidepanel-wrapper" style={{ width: 220 }}>
             <div className="flex rounded-full p-0.5" style={{ background: C.tabBar }}>
               {(["cities", "countries"] as TabType[]).map(tab => (
                 <button key={tab} onClick={() => setActiveTab(tab)}
@@ -900,7 +909,7 @@ export default function Page() {
         </div>
 
         {/* Bottom hint — part of flow, balanced with header */}
-        <footer className="text-center py-8">
+        <footer className="text-center py-4 md:py-8">
           <p className="text-xs tracking-[0.28em] uppercase" style={{ color: C.muted }}>
             {selectedId ? "Tap card to flip · tap a mood to remix" : "Select a destination · tap the card to reveal its itinerary"}
           </p>
