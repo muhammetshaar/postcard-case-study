@@ -679,8 +679,8 @@ export default function Page() {
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}
                     />
                   </AnimatePresence>
-                  <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 55%, rgba(236,230,208,0.25) 100%)" }} />
-                  <div className="absolute bottom-3 left-4 text-xs tracking-widest uppercase" style={{ color: "rgba(247,242,232,0.8)", fontFamily: "monospace" }}>
+                  <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 38%, rgba(25,16,10,0.72) 100%)" }} />
+                  <div className="absolute bottom-3 left-4 text-xs tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.95)", fontFamily: "monospace", textShadow: "0 1px 4px rgba(0,0,0,0.7)" }}>
                     {activeCard?.name}{activeCard?.subtitle ? ` · ${activeCard.subtitle}` : ""}
                   </div>
                 </div>
@@ -696,12 +696,14 @@ export default function Page() {
                     {activeCard?.tagline}
                   </p>
                   <motion.p
-                    className="text-[9px] font-mono tracking-[0.22em] uppercase mt-3"
+                    className="text-[11px] font-mono tracking-[0.18em] uppercase mt-2"
                     style={{ color: "#b05040" }}
-                    animate={{ opacity: [0.7, 1, 0.7] }}
-                    transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+                    animate={{ opacity: [0.6, 1, 0.6] }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
                   >
-                    See 3-day plan →
+                    <span className="hidden md:inline">Click</span>
+                    <span className="md:hidden">Tap</span>
+                    {" "}to flip · see plan
                   </motion.p>
                 </div>
               </div>
